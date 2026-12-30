@@ -1,0 +1,13 @@
+---
+- name: run the command
+  hosts: all
+  tasks:
+    - name: create group (admin)
+      group:
+        name: admin
+        state: present
+    - name: add user rahul
+      user:
+        name: rahul
+        state: present
+...

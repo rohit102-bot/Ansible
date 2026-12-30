@@ -1,0 +1,13 @@
+---
+- name: run the cmd
+  hosts: all
+  tasks:
+    - name: create directory (webasha)
+      file: 
+        path: /root/webasha
+        state: directory
+    - name: copy the file (/etc/passwd)
+      copy:
+        src: /etc/passwd
+        dest: /webasha
+... 
