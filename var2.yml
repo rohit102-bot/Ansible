@@ -1,0 +1,13 @@
+- name: run cmd
+  hosts: all
+  vars_files:
+    - global.yml
+  tasks:
+    - name: create directory
+      file:
+        path: "{{ dir }}"
+        state: directory
+    - name: install pkg
+      yum:
+        name: "{{ pkg }}"
+        state: present

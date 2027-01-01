@@ -1,13 +1,7 @@
----
-- name: run the cmd
-  hosts: all
-  tasks:
-    - name: create directory (webtest)
-      file: 
-        path: /root/webtest
-        state: directory
-    - name: copy the file (/etc/passwd)
-      copy:
-        src: /etc/passwd
-        dest: /webtest
-... 
+- name: run commmand
+  file:
+    path: /root/directory
+    state: directory
+    owner: rahul
+    group: admin
+

@@ -1,0 +1,22 @@
+- name: create repo file
+  hosts: all
+  tasks:
+    - name: create AppStream id
+      yum_repository:
+        file: web
+        name: Appstream
+        description: this is for AppStream
+        baseurl: file:///mnt/AppStream
+        enabled: yes 
+        gpgcheck: no
+        state: present
+
+    - name: create BaseOS id
+      yum_repository:
+        file: web
+        name: BaseOS
+        description: this is for BaseOS
+        baseurl: file:///mnt/BaseOS
+        enabled: yes
+        gpgcheck: no
+        state: present

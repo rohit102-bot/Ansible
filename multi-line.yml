@@ -1,0 +1,16 @@
+- name: run the cmd
+  hosts: all
+  tasks:
+    - file: path=/root/network 
+            state=directory
+            owner=rahul
+            group=admin
+    - copy: src=/etc/shadow
+            dest=/root/network
+            owner=rahul
+            group=admin
+    - yum: name=vsftpd
+           state=present
+    - service: name=vsftpd
+               state=started
+               enabled=yes

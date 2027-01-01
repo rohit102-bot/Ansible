@@ -1,0 +1,17 @@
+- name: run cmd
+  hosts: all
+
+  vars:
+    file: /etc/passwd
+    dir: /root/webtest
+
+  tasks:
+    - name: create directory
+      file:
+        path: "{{ dir }}"
+        state: directory
+    - name: copy the file
+      copy:
+        src: "{{ file }}"
+        dest: "{{ dir }}"
+ 

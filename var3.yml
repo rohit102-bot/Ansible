@@ -1,0 +1,14 @@
+- name: run cmd
+  hosts: all
+  vars_files:
+    - global.yml
+  tasks:
+    - name: create directory
+      file:
+        path: "{{ dir }}"
+        state: directory
+    - name: copy the file
+      copy:
+        src: "{{ file }}"
+        dest: "{{ dir }}"
+ 

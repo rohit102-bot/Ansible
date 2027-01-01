@@ -1,0 +1,5 @@
+- name: playbook inside playbook
+  hosts: all
+  tasks:
+    - import_tasks: /root/ansible/play.yml
+

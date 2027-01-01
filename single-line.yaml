@@ -1,0 +1,8 @@
+- name: runt the cmd
+  hosts: all
+  tasks:
+    - file: path=/root/webasha state=directory owner=rahul group=admin mode="777"
+    - copy: src=/etc/passwd dest=/root/webtest owner=rahul group=admin mode="666"
+    - dnf: name=httpd state=present
+    - service: name=httpd state=started enabled=yes
+      
