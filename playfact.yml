@@ -1,0 +1,8 @@
+- name: run the template
+  hosts: all
+  gather_facts: yes
+  tasks:
+    - name: collect template report
+      template:
+        src: temp
+        dest: /root/temp_output
